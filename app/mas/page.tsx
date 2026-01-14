@@ -5,6 +5,7 @@ import ReactCrop, { type Crop, centerCrop, makeAspectCrop, PixelCrop } from 'rea
 import 'react-image-crop/dist/ReactCrop.css';
 import { getCroppedImg } from '@/lib/cropUtills';
 import { processImageAction } from '@/app/action';
+import { useRouter } from 'next/navigation'; // Use 'next/router' for Pages Router
 
 // --- CONFIGURATION ---
 const STAT_NAMES = [
@@ -171,7 +172,7 @@ export default function ResizableCropPage() {
   const [loading, setLoading] = useState(false);
   const [players, setPlayers] = useState<string[]>([]);
   const [matchData, setMatchData] = useState<ScoreData>(DEFAULT_DATA);
-
+  const router = useRouter()
   // FETCH PLAYERS ON MOUNT
   useEffect(() => {
     const fetchPlayers = async () => {
@@ -330,6 +331,7 @@ export default function ResizableCropPage() {
 
     if (response.ok) {
       alert("Match added successfully!");
+      router.push('/')
     } else {
       alert(response.text());
     }
